@@ -1,0 +1,856 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Treino diário PT-BR</title>
+<meta name="description" content="Sprint diário de 5 minutos para treinar português brasileiro: fala, revisão espaçada, shadowing, missões e progresso C1.">
+<meta name="theme-color" content="#013a24">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Treino PT-BR">
+<meta name="format-detection" content="telephone=no">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23013a24'/%3E%3Cpath d='M32 8 56 32 32 56 8 32Z' fill='%23ffd60a'/%3E%3Ccircle cx='32' cy='32' r='13' fill='%233b63e0'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#013a24;--s1:#03482e;--s2:#0a5a3b;--line:#1d6b4b;--ink:#fbfdf8;--mut:#b6d3c3;--y:#ffd60a;--b:#3b63e0;--bd:#1a3a9c;--w:#ffffff;--go:#5fe0a6;--am:#ffb627;--r:#ff6b5e;--hd:'Archivo',system-ui,sans-serif}
+:root[data-theme=light],:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 'Inter',system-ui,sans-serif;overflow-x:clip;-webkit-tap-highlight-color:transparent}
+main{max-width:560px;margin:0 auto;padding:max(16px,env(safe-area-inset-top)) max(16px,env(safe-area-inset-right)) calc(32px + env(safe-area-inset-bottom)) max(16px,env(safe-area-inset-left))}
+h1,h2,h3{font-family:var(--hd);margin:0;line-height:1.05}
+h1{font-size:34px;font-weight:800}
+h2{font-size:24px;font-weight:800;margin-bottom:4px}
+h3{font-size:17px;font-weight:700}
+p{margin:0 0 10px}
+.mut{color:var(--mut)}.sm{font-size:14px}
+button{font:600 16px 'Inter',system-ui,sans-serif;color:var(--ink);background:var(--s2);border:1px solid var(--line);border-radius:14px;min-height:46px;padding:10px 16px;cursor:pointer}
+button:focus-visible,textarea:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid var(--y);outline-offset:2px}
+button:disabled{opacity:.45;cursor:default}
+.pri{background:var(--y);color:#0b2a17;border-color:var(--y);font-weight:700}
+.blue{background:var(--b);border-color:var(--b);color:#fff}
+.ghost{background:transparent}
+.wide{width:100%}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.row>button{flex:1 1 0}
+textarea,input[type=text]{width:100%;font:16px/1.5 'Inter',system-ui,sans-serif;color:var(--ink);background:#022e1d;border:1px solid var(--line);border-radius:14px;padding:12px}
+textarea{min-height:130px;resize:vertical}
+.card{background:var(--s1);border:1px solid var(--line);border-radius:22px;padding:18px;margin-top:14px}
+.top{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
+/* hero with calçadão waves */
+.hero{position:relative;margin:14px calc(-1*max(16px,env(safe-area-inset-left))) 0;padding:22px 16px 18px;overflow:hidden;display:grid;justify-items:center}
+.hero>svg.wave{position:absolute;inset:0;width:100%;height:100%;opacity:.16}
+.ring{position:relative;width:min(70vw,260px);aspect-ratio:1}
+.ring>svg{width:100%;height:100%;transform:rotate(-90deg)}
+.ring .c{position:absolute;inset:0;display:grid;place-content:center;text-align:center}
+.big{font:800 78px/0.95 var(--hd)}
+.legend{display:flex;gap:6px 14px;flex-wrap:wrap;justify-content:center;margin-top:10px;font-size:13px;color:var(--mut)}
+.legend span{display:flex;align-items:center;gap:6px}
+.legend i{width:10px;height:10px;border-radius:50%}
+.nav{display:flex;gap:8px;overflow-x:auto;margin:16px 0 0;padding-bottom:2px}
+.nav a{flex:none;color:var(--ink);text-decoration:none;border:1px solid var(--line);border-radius:99px;padding:9px 14px;font-size:14px;min-height:40px;display:flex;align-items:center}
+.week{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px;margin-top:14px;text-align:center}
+.week div{font-size:13px;color:var(--mut)}
+.dot{width:100%;max-width:36px;aspect-ratio:1;margin:4px auto 0;border-radius:50%;border:2px solid var(--line);display:grid;place-items:center;font:700 13px var(--hd);color:var(--ink)}
+.dot.ok{background:var(--y);border-color:var(--y);color:#0b2a17}
+.dot.half{border-color:var(--y)}
+.dot.fz{background:#3b63e055;border-color:var(--b)}
+.dot.rp{background:var(--w);border-color:var(--w);color:#0b2a17}
+.dot.now{outline:2px solid var(--w);outline-offset:2px}
+.bar{height:12px;background:#022e1d;border-radius:99px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--y);border-radius:99px}
+.bar.bl i{background:var(--b)}
+.lvl{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:8px;gap:8px}
+.lvl b{font:800 20px var(--hd)}
+.skill{display:grid;grid-template-columns:minmax(0,9em) minmax(0,1fr) 3.2em;gap:10px;align-items:center;padding:7px 0;font-size:14px}
+.skill .bar{height:10px}
+.skill span:last-child{text-align:right;color:var(--mut)}
+.tl{display:flex;gap:8px;margin:10px 0 12px}
+.tl span{flex:1;border-radius:14px;padding:10px;text-align:center;background:#022e1d}
+.tl b{display:block;font:800 26px var(--hd)}
+.e{display:grid;grid-template-columns:12px minmax(0,1fr);gap:10px;padding:10px 0;border-top:1px solid var(--line)}
+.e>i{width:12px;height:12px;border-radius:50%;margin-top:6px}
+.red{background:var(--r)}.yellow{background:var(--am)}.green{background:var(--go)}
+.tag{display:inline-block;font-size:13px;padding:2px 8px;border-radius:99px;background:#022e1d;color:var(--mut);margin:0 4px 2px 0}
+.boss{background:linear-gradient(140deg,var(--bd),#0f2a75 70%);border-color:#3456c4}
+.album{display:grid;grid-template-columns:repeat(auto-fill,minmax(74px,1fr));gap:10px;margin-top:12px}
+.st{aspect-ratio:3/4;border-radius:14px;padding:10px;display:flex;flex-direction:column;justify-content:space-between;font-size:13px;line-height:1.2;text-align:left;min-height:0}
+.st b{font:800 15px/1.1 var(--hd)}
+.st.own{background:var(--w);color:#0b2a17;border:2px solid var(--y)}
+.st.own.rara{border-color:var(--b);box-shadow:inset 0 0 0 2px var(--b)}
+.st.own.lend{background:linear-gradient(160deg,#fff6c2,#ffd60a);border-color:#fff}
+.st.no{background:#022e1d;border:2px dashed var(--line);color:var(--mut);display:grid;place-items:center;text-align:center;font:800 18px var(--hd)}
+.st{font-size:12px}.st b{font-size:14px}
+.intent{background:var(--w);color:#0b2a17;border-color:var(--w)}
+.intent .mut{color:#3d5a4a}
+.intent input{background:#f1f5ef;color:#0b2a17;border-color:#cfdcd3}
+/* sheet */
+#sheet{position:fixed;inset:0;background:var(--bg);overflow-y:auto;display:none;z-index:5}
+#sheet.on{display:block}
+.steps{display:flex;gap:6px;margin:10px 0 18px}
+.steps i{flex:1;height:6px;border-radius:9px;background:var(--s2)}
+.steps i.d{background:var(--y)}.steps i.a{background:var(--w)}
+.prompt{font:700 24px/1.2 var(--hd);margin:6px 0 14px}
+.it{font-size:15px;color:var(--mut)}
+.ans{font:700 22px/1.25 var(--hd);color:var(--y)}
+.timer{display:flex;align-items:center;gap:14px;margin:12px 0}
+.timer b{font:800 44px var(--hd);min-width:3ch}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}
+.chips button{min-height:38px;padding:6px 12px;font-size:15px;border-radius:99px}
+.rung{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:12px;align-items:center;padding:10px 0;border-top:1px solid var(--line)}
+.rung b{font:800 18px var(--hd);width:58px}
+.ok-t{color:var(--go)}
+.fb{background:#022e1d;border-radius:16px;padding:14px;margin-top:10px}
+.fb .e:first-child{border-top:0}
+.grade{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:12px}
+.grade button{padding:8px 4px;font-size:14px;display:flex;flex-direction:column;align-items:center;line-height:1.2}
+.grade small{font-weight:400;color:var(--mut);font-size:12px;margin-top:2px}
+.grade .pri small{color:#2b4a35}
+.choice{display:grid;gap:10px}
+.choice button{text-align:left;padding:14px;line-height:1.35}
+.choice button.sel{border-color:var(--y);box-shadow:inset 0 0 0 2px var(--y)}
+.rhythm{font:600 18px/1.5 var(--hd);letter-spacing:.02em;color:var(--y)}
+.xp{position:fixed;left:50%;top:30%;transform:translate(-50%,0);font:800 44px var(--hd);color:var(--y);pointer-events:none;opacity:0;z-index:9}
+.xp.go{animation:pop 1.1s ease-out}
+@keyframes pop{0%{opacity:0;transform:translate(-50%,20px) scale(.8)}20%{opacity:1;transform:translate(-50%,0) scale(1.1)}100%{opacity:0;transform:translate(-50%,-60px)}}
+.chest{display:grid;justify-items:center;text-align:center;padding:10px 0}
+.chest svg{width:150px;height:auto}
+.chest.open svg .lid{transform:translateY(-18px) rotate(-12deg);transform-origin:20px 60px;transition:transform .5s}
+#conf{position:fixed;inset:0;pointer-events:none;z-index:8;overflow:hidden}
+#conf i{position:absolute;top:-12px;width:9px;height:14px;border-radius:2px;animation:fall 1.8s ease-in forwards}
+@keyframes fall{to{transform:translateY(105vh) rotate(540deg)}}
+@media(prefers-reduced-motion:reduce){.xp.go,#conf i{animation:none;display:none}.chest.open svg .lid{transition:none}}
+.hide{display:none!important}
+details summary{cursor:pointer;min-height:44px;display:flex;align-items:center;color:var(--mut)}
+</style>
+</head>
+<body>
+<main id="home">
+  <div class="top">
+    <div><p class="mut sm" id="hdate">Hoje</p><h1>Bom dia, Mario</h1></div>
+    <button class="ghost sm" id="bSettings" aria-label="Gatilho diário">Gatilho</button>
+  </div>
+
+  <section class="hero">
+    <svg class="wave" viewBox="0 0 400 300" preserveAspectRatio="none" aria-hidden="true"><defs><pattern id="cal" width="80" height="40" patternUnits="userSpaceOnUse"><path d="M0 20 C20 0 40 0 40 20 S60 40 80 20" fill="none" stroke="#fff" stroke-width="7"/></pattern></defs><rect width="400" height="300" fill="url(#cal)"/></svg>
+    <div class="ring">
+      <svg viewBox="0 0 120 120" id="ringSvg" aria-hidden="true"></svg>
+      <div class="c"><div class="big" id="streak">0</div><div class="mut" id="streakLbl">dias seguidos</div><div class="sm" id="nextMile" style="color:var(--y);margin-top:4px"></div></div>
+    </div>
+    <div class="legend" id="legend"></div>
+  </section>
+
+  <p class="mut sm" style="text-align:center;margin-top:4px" id="todayLbl"></p>
+  <button class="pri wide" id="bStart">Começar Sprint · 5 min</button>
+  <div class="row" style="margin-top:10px"><button class="ghost sm" id="bMin">Dia ruim? Só 60 segundos de fala</button></div>
+  <div class="card hide" id="repairCard" style="border-color:var(--w)">
+    <h3>Ontem passou em branco</h3>
+    <p class="sm mut" style="margin-top:6px" id="repairTxt"></p>
+    <button class="wide" id="bRepair" style="background:var(--w);color:#0b2a17;border-color:var(--w)">Reparar sequência · 60s extra</button>
+  </div>
+
+  <div class="week" id="week"></div>
+  <p class="mut sm" style="margin-top:10px" id="freezeLbl"></p>
+
+  <nav class="nav" aria-label="Seções"><a href="#mapa">Mapa C1</a><a href="#album">Álbum</a><a href="#boss">Boss</a><a href="#painel">Painel de erros</a></nav>
+
+  <section class="card intent" id="intentCard">
+    <h3>Seu gatilho</h3>
+    <p class="sm mut" style="margin:6px 0 8px">Quando eu...</p>
+    <input type="text" id="intent" aria-label="Gatilho diário" value="">
+    <p class="sm mut" style="margin:8px 0 0" id="intentNote">Um plano "quando X, faço Y" ligado a algo que você já faz todo dia.</p>
+  </section>
+
+  <section class="card" id="mapa">
+    <div class="lvl"><b id="lvlName">B2+ Sólido</b><span class="mut sm" id="lvlXp">0 XP</span></div>
+    <div class="bar"><i id="lvlBar" style="width:0"></i></div>
+    <p class="mut sm" style="margin-top:8px" id="lvlNext"></p>
+    <h3 style="margin-top:16px">Mapa C1</h3>
+    <p class="sm mut" style="margin-top:4px">Domínio por habilidade, calculado pelo painel de erros e pelos treinos de prosódia.</p>
+    <div id="skills"></div>
+  </section>
+
+  <section class="card" id="album">
+    <div class="lvl"><b>Álbum de figurinhas</b><span class="mut sm" id="albumCnt"></span></div>
+    <p class="sm mut">Uma figurinha sai do baú surpresa a cada Sprint completo. Gíria, expressão, cultura e música paulistana. Toca numa para ver.</p>
+    <div class="album" id="albumGrid"></div>
+    <div id="stDetail"></div>
+  </section>
+
+  <section class="card boss" id="boss">
+    <h3>Boss Battle da semana</h3>
+    <p class="sm" id="bossTxt" style="margin-top:6px"></p>
+    <button class="wide blue" id="bBoss">Entrar</button>
+  </section>
+
+  <section class="card" id="painel">
+    <h2>Painel de erros</h2>
+    <p class="sm mut" id="dueLbl"></p>
+    <div class="tl" id="tlCounts"></div>
+    <div id="errList"></div>
+    <details><summary>Como os erros mudam de cor</summary>
+      <p class="sm mut">Vermelho vira amarelo depois de 3 sessões seguidas sem o erro; amarelo vira verde depois de mais 3. Verde por 2 semanas sai do painel. Errou de novo, volta pro vermelho. O dia em que cada card volta depende da sua nota: "De novo" volta amanhã, "Fácil" some por mais tempo.</p>
+    </details>
+  </section>
+
+  <section class="card">
+    <h3>Missão Lionella de hoje</h3>
+    <p class="sm" id="homeMis" style="margin-top:6px"></p>
+  </section>
+  <section class="card" id="backup">
+    <h3>Seu progresso</h3>
+    <p class="sm mut" style="margin:6px 0 12px">Os dados ficam só neste aparelho. Baixe um backup para guardar ou restaurar em outro dispositivo.</p>
+    <div class="row"><button id="bExport">Baixar backup</button><button id="bImport">Restaurar backup</button></div>
+    <input type="file" id="importFile" class="hide" accept="application/json,.json" aria-label="Arquivo de backup">
+    <p class="sm mut" style="margin:10px 0 0" id="backupMsg" role="status"></p>
+  </section>
+  <p class="mut sm" style="margin-top:16px;text-align:center" id="syncLbl">Progresso salvo neste aparelho.</p>
+</main>
+
+<div id="sheet" role="dialog" aria-modal="true" aria-label="Sprint">
+  <main>
+    <div class="top"><span class="mut sm" id="sTitle">Sprint</span><button class="ghost sm" id="bClose">Fechar</button></div>
+    <div class="steps" id="steps"></div>
+    <div id="stage"></div>
+  </main>
+</div>
+<div class="xp" id="xpPop">+10 XP</div>
+<div id="conf" aria-hidden="true"></div>
+
+<script>
+{
+// ---------- content ----------
+const PAT={1:'Artigo definido',2:'Preposição / crase',3:'Conjugação espanhola',4:'Til e vogais nasais',5:'Gênero',6:'Subjuntivo',7:'Pronome clítico',8:'Vocabulário ES disfarçado',9:'Contração (pelo/pela)',P:'Prosódia',O:'Naturalidade'};
+const SEED=[
+ {it:'Vado in palestra alle sei.',pt:'Vou à academia às seis.',p:2,c:'red'},
+ {it:'Mi ha detto che arriva tardi.',pt:'Ele me disse que vai chegar tarde.',p:7,c:'yellow'},
+ {it:'Ho paura che non venga.',pt:'Tenho medo de que ele não venha.',p:6,c:'red'},
+ {it:'Lionella è andata al mercato.',pt:'A Lionella foi ao mercado.',p:1,c:'yellow'},
+ {it:'Passiamo per il parco.',pt:'A gente passa pelo parque.',p:9,c:'yellow'},
+ {it:'Puoi aiutarmi con questo?',pt:'Você pode me ajudar com isso?',p:7,c:'yellow'},
+ {it:'Domani ho una riunione con mio fratello.',pt:'Amanhã tenho uma reunião com meu irmão.',p:4,c:'yellow'},
+ {it:'Sto cercando un\'altra posizione.',pt:'Estou procurando outra vaga.',p:8,c:'red'},
+ {it:'Mandami la posizione su WhatsApp.',pt:'Me manda a localização no WhatsApp.',p:8,c:'red'},
+ {it:'Prima che tu esca, chiamami.',pt:'Antes que você saia, me liga.',p:6,c:'yellow'},
+ {it:'Ho intenzione di trasferirmi in Brasile.',pt:'Pretendo me mudar para o Brasil.',p:'O',c:'yellow'},
+ {it:'La situazione è migliorata molto.',pt:'A situação melhorou muito.',p:3,c:'yellow'}
+];
+const PROMPTS=[
+ {ctx:'Networking BR',reg:'Corporativo',t:'Um executivo paulistano te pergunta num café: "E aí, por que o Brasil?" Responde em 60 segundos.'},
+ {ctx:'Casa com a Lionella',reg:'Afetivo',t:'Conta pra Lionella como foi a sua noite de sono e o que você quer fazer no fim de semana.'},
+ {ctx:'Academia',reg:'Informal',t:'Explica pra um amigo brasileiro o seu treino de hoje e por que você treina às seis da manhã.'},
+ {ctx:'Família da Lionella',reg:'Afetivo',t:'No almoço de domingo em São Paulo, a mãe dela pergunta como vocês se conheceram. Conta a história.'},
+ {ctx:'Corporativo',reg:'Corporativo',t:'Explica em linguagem simples o que é governança de IA para um diretor de hospital brasileiro.'},
+ {ctx:'Vida em Dubai',reg:'Neutro',t:'Descreve um dia típico seu em Dubai para alguém que nunca saiu do Brasil.'},
+ {ctx:'Networking BR',reg:'Corporativo',t:'Pitch pessoal: quem você é, o que você fez e que tipo de oportunidade você procura no Brasil.'},
+ {ctx:'Casa com a Lionella',reg:'Afetivo',t:'A Zara derrubou alguma coisa de novo. Conta o que aconteceu e como você reagiu.'},
+ {ctx:'Academia',reg:'Informal',t:'Você tá cansado e quer pular o treino. Convence a si mesmo, em voz alta, a ir mesmo assim.'},
+ {ctx:'Corporativo',reg:'Corporativo',t:'Um cliente brasileiro de contact center pergunta onde a IA ajuda e onde ela atrapalha. Responde.'},
+ {ctx:'Família da Lionella',reg:'Afetivo',t:'O pai dela pergunta o que você acha de morar em São Paulo. Fala com sinceridade, inclusive dos medos.'},
+ {ctx:'Vida em Dubai',reg:'Neutro',t:'Compara o trânsito, o calor e a comida de Dubai com o que você imagina de São Paulo.'},
+ {ctx:'Networking BR',reg:'Informal',t:'Num happy hour, alguém pergunta o que você faz da vida. Responde sem parecer um currículo.'},
+ {ctx:'Casa com a Lionella',reg:'Afetivo',t:'Conta pra ela uma coisa que te deixou irritado essa semana e como você se sentiu.'},
+ {ctx:'Corporativo',reg:'Formal',t:'Explica por que a saúde no Brasil é um mercado interessante para IA, como se fosse numa entrevista.'},
+ {ctx:'Academia',reg:'Informal',t:'Explica a sua alimentação para um personal trainer brasileiro e pede uma sugestão.'}
+];
+const BRIDGES=['Então...','Tipo...','Como eu diria...','Deixa eu pensar...','Espera...','Na real...'];
+const SHADOW=[
+ {pt:'Amanhã de manhã a gente vai tomar um café na padaria.',r:'a-ma-NHÃ dʒi ma-NHÃ a GEN-chi VAI to-MAR um ca-FÉ na pa-da-RI-a',f:'Nasal ã + nh',cue:'Para o "nh", encoste a língua no céu da boca, igual ao "gn" italiano. O "ã" sai pelo nariz: não feche num "n".'},
+ {pt:'Hoje à tarde eu não vou poder te ligar.',r:'O-ʒi a TAR-dʒi eu NÃO vou po-DER chi li-GAR',f:'Redução final em [i]',cue:'"Tarde" termina em [dʒi], não em [de]. Feche a boca no final e deixe a vogal quase sumir.'},
+ {pt:'O trânsito em São Paulo tá muito pior do que eu pensava.',r:'u TRÃN-zi-tu ẽi SÃO PAU-lu TÁ MUI-tu pi-OR du ki eu pen-SA-va',f:'Ritmo acentual',cue:'Bata o pé só nas sílabas maiúsculas. As outras são rápidas e fracas, ao contrário do italiano, onde todas pesam igual.'},
+ {pt:'A Lionella falou que o filho dela vai chegar mais cedo.',r:'a li-o-NÉ-la fa-LOU ki u FI-lhu DÉ-la vai che-GAR mais SÊ-du',f:'lh /ʎ/',cue:'Para o "lh", a língua toca o céu da boca bem no meio, como o "gli" de "figlio".'},
+ {pt:'Eu acho que a reunião vai ser remarcada pra quinta.',r:'eu A-chu ki a reu-ni-ÃO vai SER he-mar-KA-da pra KĨN-ta',f:'R inicial paulistano',cue:'O "r" de "remarcada" sai do fundo da garganta, como um "h" aspirado. Nada de vibrar a ponta da língua.'},
+ {pt:'Relaxa, não precisa se preocupar com isso agora.',r:'he-LA-cha NÃO pre-SI-za si pre-o-cu-PAR com I-su a-GÓ-ra',f:'x e ch /ʃ/',cue:'"Relaxa" tem o som do "sc" de "scena". E "precisa" reduz: pre-SI-za, quase "prsiza".'},
+ {pt:'As mães e os irmãos dela sempre fazem questão de cozinhar.',r:'as MÃES i us ir-MÃOS DÉ-la SEM-pri FA-zẽi ques-TÃO dʒi co-zi-NHAR',f:'ães, ãos, ão',cue:'Ditongo nasal: comece no "a" pelo nariz e deslize. "Mães" não é "ma-es": é uma sílaba só.'},
+ {pt:'Pode deixar, eu te mando a localização daqui a pouco.',r:'PÓ-dʒi dei-SHAR eu chi MAN-du a lo-ca-li-za-SÃO da-KI a PO-cu',f:'te → [tʃi], de → [dʒi]',cue:'Antes de "i" (ou "e" reduzido), "t" vira "tch" e "d" vira "dj". "Pode" é PÓ-dji.'}
+];
+const MISSIONS=[
+ 'Pede pra Lionella te contar o dia dela. Depois repete em PT o que ela disse e veja se ela confirma.',
+ 'Conta pra ela sobre o seu treino e pede pra ela levantar a mão toda vez que você esquecer um artigo (o, a).',
+ 'Lê em voz alta uma notícia brasileira de 1 minuto e pede pra ela apontar a palavra que soou mais italiana.',
+ 'Pergunta pra ela 3 gírias paulistanas que ela usou essa semana e usa uma delas no jantar.',
+ 'Faz o seu pitch pessoal de 1 minuto pra ela e pede uma nota de 0 a 10 de "soa brasileiro".',
+ 'Combina com ela 10 minutos de conversa só em PT, sem pedir socorro em italiano ou inglês.',
+ 'Pede pra ela gravar no seu celular uma frase difícil pra você. Imita até ela aprovar.',
+ 'Conta pra ela algo que te preocupa usando "tenho medo de que..." e pede pra ela checar o subjuntivo.',
+ 'Pergunta pra ela, com as palavras exatas dela, o que mais marca a sua fala como não brasileira.',
+ 'Pede pra ela falar como a mãe dela fala ao telefone. Imita o ritmo por 30 segundos.',
+ 'Durante o jantar, usa "pelo", "pela", "à" e "às" pelo menos uma vez cada e pede pra ela contar.',
+ 'Explica pra ela o que você faz no trabalho como se ela fosse uma recrutadora brasileira.',
+ 'Pergunta como ela diria "col fiato sul collo" em PT e usa a expressão numa frase sobre você.',
+ 'Pede pra ela te corrigir só a prosódia por 5 minutos: nada de gramática, só ritmo e música.'
+];
+const BOSSES=[
+ {t:'Primeiro contato de networking',d:'Você acabou de conhecer um executivo paulistano num evento. Escreve a mensagem de follow-up no WhatsApp e depois fala 3 minutos sobre o que você conversaria no café.'},
+ {t:'Apresentação à família',d:'A Lionella te apresenta à família dela em São Paulo. Fala 3 minutos só em PT: quem você é, o que gosta, planos de vocês.'},
+ {t:'O investidor brasileiro',d:'Impromptu, sem preparação: conta para um investidor brasileiro por que você quer mudar para o Brasil. 3 minutos.'},
+ {t:'O dia que deu errado',d:'Algo correu mal hoje. Explica o que aconteceu e como você se sentiu, só em PT, registro afetivo. 3 minutos.'},
+ {t:'Ligação para o veterinário',d:'A Aurora não está comendo. Liga para o vet, descreve os sintomas e depois escreve um resumo da consulta.'},
+ {t:'Pitch para um VC',d:'Apresenta uma ideia de negócio de IA na área de saúde para um VC brasileiro. Problema, solução, por que agora. 3 minutos.'}
+];
+// Figurinhas: k = tipo, r = raridade (c comum, r rara, l lendária)
+const STICKERS=[
+ {id:'mano',k:'Gíria',r:'c',t:'Mano',d:'Vocativo paulistano para qualquer pessoa, homem ou mulher.',ex:'Mano, você não vai acreditar no que aconteceu.',task:'Usa "mano" uma vez com a Lionella hoje e vê a reação.'},
+ {id:'role',k:'Gíria',r:'c',t:'Rolê',d:'Passeio, programa, saída.',ex:'Bora dar um rolê no Ibirapuera no domingo?',task:'Propõe um rolê pra ela usando a palavra.'},
+ {id:'trampo',k:'Gíria',r:'c',t:'Trampo',d:'Trabalho, emprego. Informal.',ex:'Hoje o trampo tá puxado.',task:'Conta do seu dia usando "trampo".'},
+ {id:'firmeza',k:'Gíria',r:'c',t:'Firmeza',d:'Tudo certo, combinado, pessoa confiável.',ex:'Amanhã às oito? Firmeza.',task:'Responde "firmeza" a um plano hoje.'},
+ {id:'dahora',k:'Gíria',r:'c',t:'Da hora',d:'Legal, muito bom.',ex:'Esse restaurante é da hora.',task:'Elogia algo com "da hora".'},
+ {id:'meu',k:'Gíria',r:'r',t:'Meu',d:'Interjeição paulistana de espanto ou ênfase.',ex:'Meu, que calor absurdo!',task:'Solta um "meu" espontâneo hoje.'},
+ {id:'taligado',k:'Gíria',r:'c',t:'Tá ligado?',d:'Entendeu? Sabe como é?',ex:'É tipo um café da manhã reforçado, tá ligado?',task:'Fecha uma explicação com "tá ligado?".'},
+ {id:'sextou',k:'Gíria',r:'c',t:'Sextou',d:'Chegou a sexta, clima de fim de semana.',ex:'Sextou! Bora jantar fora?',task:'Manda "sextou" na sexta, no WhatsApp.'},
+ {id:'mico',k:'Expressão',r:'c',t:'Pagar mico',d:'Passar vergonha.',ex:'Paguei o maior mico na reunião.',task:'Conta pra ela um mico que você já pagou.'},
+ {id:'sapo',k:'Expressão',r:'r',t:'Engolir sapo',d:'Aguentar calado algo desagradável.',ex:'Tive que engolir sapo do cliente.',task:'Usa numa história do trabalho.'},
+ {id:'balde',k:'Expressão',r:'c',t:'Chutar o balde',d:'Perder a paciência, largar tudo.',ex:'Quase chutei o balde com aquele projeto.',task:'Usa ao falar de um dia difícil.'},
+ {id:'bola',k:'Expressão',r:'c',t:'Pisar na bola',d:'Errar com alguém, decepcionar.',ex:'Desculpa, pisei na bola ontem.',task:'Usa pra pedir desculpa por algo pequeno.'},
+ {id:'ficha',k:'Expressão',r:'r',t:'Cair a ficha',d:'Finalmente entender algo.',ex:'Só agora caiu a ficha de que a gente vai se mudar.',task:'Conta quando caiu uma ficha pra você.'},
+ {id:'deboa',k:'Expressão',r:'c',t:'Ficar de boa',d:'Ficar tranquilo, relaxar.',ex:'Hoje eu vou ficar de boa em casa.',task:'Descreve o seu domingo ideal com "de boa".'},
+ {id:'jeitinho',k:'Expressão',r:'l',t:'Dar um jeitinho',d:'Achar uma solução criativa, às vezes contornando regras.',ex:'Não tem mesa, mas o garçom deu um jeitinho.',task:'Pergunta pra ela quando o jeitinho é bom e quando é ruim.'},
+ {id:'vaquinha',k:'Expressão',r:'c',t:'Fazer uma vaquinha',d:'Juntar dinheiro em grupo.',ex:'Vamos fazer uma vaquinha pro presente dela.',task:'Usa ao planejar algo com amigos.'},
+ {id:'virado',k:'Cultura',r:'r',t:'Virado à paulista',d:'Prato tradicional de segunda-feira em SP: feijão, couve, bisteca, ovo e banana.',ex:'Segunda é dia de virado à paulista.',task:'Pergunta pra Lionella o prato de cada dia da semana nos restaurantes de SP.'},
+ {id:'pingado',k:'Cultura',r:'c',t:'Pão na chapa e pingado',d:'Café da manhã clássico de padaria paulistana: pão com manteiga na chapa e café com leite.',ex:'Me vê um pão na chapa e um pingado, por favor.',task:'Pede o seu café da manhã em PT como numa padaria.'},
+ {id:'feira',k:'Cultura',r:'r',t:'Feira livre',d:'Feira de rua de bairro. Tradição: pastel com caldo de cana.',ex:'Depois da feira a gente come um pastel.',task:'Pergunta qual pastel é o favorito dela.'},
+ {id:'cafezinho',k:'Cultura',r:'c',t:'O cafezinho',d:'Oferecer café é gesto de hospitalidade, também em reuniões de negócios. Aceitar é educado.',ex:'Aceita um cafezinho? Aceito, obrigado.',task:'Treina com ela a cena de chegar numa reunião em SP.'},
+ {id:'sampa',k:'Música',r:'r',t:'Sampa',d:'Caetano Veloso, 1978. A canção-retrato de São Paulo.',ex:'Ouve hoje e faz shadowing de um verso.',task:'Pergunta pra Lionella o que a música significa pra ela.'},
+ {id:'trem',k:'Música',r:'l',t:'Trem das Onze',d:'Adoniran Barbosa, 1964. Samba paulistano clássico, cheio de português falado de SP.',ex:'Ouve e repara no jeito "errado de propósito" de falar.',task:'Canta o refrão com ela.'},
+ {id:'aguas',k:'Música',r:'r',t:'Águas de Março',d:'Tom Jobim, gravação célebre com Elis Regina. Ótima para ritmo e vogais.',ex:'Faz shadowing de uma estrofe.',task:'Ouve com ela e marca as sílabas tônicas.'},
+ {id:'masque',k:'Música',r:'c',t:'Mas que Nada',d:'Jorge Ben, 1963. Groove para treinar ritmo acentual.',ex:'Bate o pé só nas tônicas enquanto ouve.',task:'Ouve no caminho da academia.'}
+];
+const RAR={c:'Comum',r:'Rara',l:'Lendária'};
+const LEVELS=[[0,'B2+ Sólido'],[300,'C1− Destravando'],[800,'C1 Emergente'],[1500,'C1 em Construção'],[2500,'C1 Operacional'],[4000,'C1 Natural'],[6000,'C1 Consolidado'],[9000,'C2 Paulistano honorário']];
+const MILES=[3,7,14,30,50,100,200,365];
+const SKILLS=[['Artigos',[1]],['Preposições e crase',[2,9]],['Til e nasais',[4]],['Pronomes',[7]],['Subjuntivo',[6]],['Vocabulário limpo',[3,5,8]],['Naturalidade',['O']]];
+const XP={ret:10,retx:5,out:20,out60:10,sha:15,mis:10,deb:20,full:20,boss:100,redo:5,rep:15};
+const BLK=[['ret','Recuperação','var(--y)'],['out','Fala 60s','var(--w)'],['sha','Shadowing','var(--b)'],['mis','Missão','var(--go)']];
+const KEYS=BLK.map(b=>b[0]);
+
+// ---------- helpers ----------
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const pad=n=>String(n).padStart(2,'0');
+const dkey=d=>d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());
+const parse=k=>{const[a,b,c]=k.split('-').map(Number);return new Date(a,b-1,c)};
+const addD=(k,n)=>{const d=parse(k);d.setDate(d.getDate()+n);return dkey(d)};
+const today=()=>dkey(new Date());
+const dayNum=k=>Math.round(parse(k).getTime()/864e5);
+const weekKey=k=>{const d=parse(k);const w=(d.getDay()+6)%7;d.setDate(d.getDate()-w);return dkey(d)};
+const norm=s=>s.toLowerCase().replace(/[.,!?;:"'“”]/g,'').replace(/\s+/g,' ').trim();
+const strip=s=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'');
+const uid=()=>Math.random().toString(36).slice(2,9);
+const pick=(a,n)=>a[((n%a.length)+a.length)%a.length];
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+// ---------- state ----------
+const LS='ptmario-train-v1';
+const fresh=()=>({v:1,updated:0,xp:0,days:{},freezes:{},errors:SEED.map(e=>({...e,id:uid(),clean:0,last:'',greenSince:''})),mission:null,boss:{},outputs:[],draft:''});
+function migrate(s){
+  if(!s||s.v!==1)return null;
+  s.stickers=s.stickers||[];s.intent=s.intent||'';s.miles=s.miles||[];s.sha=s.sha||0;
+  s.errors.forEach(e=>{if(e.s==null){e.s=1;e.due=e.last||''}});
+  return s;
+}
+let S;
+try{S=migrate(JSON.parse(localStorage.getItem(LS)))}catch(e){}
+if(!S)S=migrate(fresh());
+const day=k=>S.days[k]||(S.days[k]={st:{},xp:0});
+function save(){
+  S.updated=Date.now();
+  try{localStorage.setItem(LS,JSON.stringify(S));if($('syncLbl'))$('syncLbl').textContent='Progresso salvo neste aparelho.'}
+  catch(e){if($('syncLbl'))$('syncLbl').textContent='Não foi possível salvar neste aparelho. Baixe um backup.'}
+}
+function gain(n){
+  S.xp+=n;day(today()).xp+=n;save();
+  const p=$('xpPop');p.textContent='+'+n+' XP';p.classList.remove('go');void p.offsetWidth;p.classList.add('go');
+}
+function confetti(){
+  if(reduce)return;const c=$('conf'),cols=['#ffd60a','#ffffff','#3b63e0','#5fe0a6'];
+  c.innerHTML=Array.from({length:60},(_,i)=>`<i style="left:${Math.random()*100}%;background:${cols[i%4]};animation-delay:${Math.random()*.6}s;animation-duration:${1.4+Math.random()}s"></i>`).join('');
+  setTimeout(()=>{c.innerHTML=''},3200);
+}
+
+// ---------- streak, freezes, repair ----------
+const isDone=k=>!!(S.days[k]&&(S.days[k].st.out||S.days[k].repaired));
+function streak(){
+  const t=today();const keys=Object.keys(S.days).filter(isDone).sort();
+  if(!keys.length)return 0;
+  const first=keys[0];let k=isDone(t)?t:addD(t,-1),n=0;
+  while(k>=first){
+    if(isDone(k)){n++;k=addD(k,-1);continue}
+    const w=weekKey(k);
+    if(!S.freezes[w]||S.freezes[w]===k){if(!S.freezes[w]){S.freezes[w]=k;save()}k=addD(k,-1);continue}
+    break;
+  }
+  return n;
+}
+// repair: yesterday missed, not frozen, and the day before counted
+function repairable(){
+  const t=today(),y=addD(t,-1),yy=addD(t,-2);
+  if(isDone(y)||S.freezes[weekKey(y)]===y)return false;
+  return isDone(yy)||S.freezes[weekKey(yy)]===yy;
+}
+
+// ---------- spaced repetition (FSRS-style, simplified) ----------
+const rank={red:0,yellow:1,green:2};
+const T=today(),N=dayNum(T);
+const due=()=>S.errors.filter(e=>!e.due||e.due<=T).sort((a,b)=>rank[a.c]-rank[b.c]||((a.due||'')<(b.due||'')?-1:1));
+const queue=()=>{const d=due();return d.length?d:[...S.errors].filter(e=>e.last!==T).sort((a,b)=>(a.due||'')<(b.due||'')?-1:1)};
+const G=[['De novo',0.3,'amanhã'],['Difícil',1.2,''],['Bom',2.5,''],['Fácil',4,'']];
+const ivl=(e,g)=>Math.max(1,Math.round(g===0?1:(e.s||1)*G[g][1]));
+
+// ---------- today's content ----------
+const PROMPT=pick(PROMPTS,N),PROMPT2=pick(PROMPTS,N+5);
+const SH=pick(SHADOW,N),MIS=pick(MISSIONS,N);
+const wk=weekKey(T);
+const BOSS=pick(BOSSES,Math.round(dayNum(wk)/7));
+const bossOpen=()=>{const g=parse(T).getDay();return g===5||g===6||g===0};
+const debriefDue=()=>S.mission&&S.mission.date<T&&S.mission.status==='set';
+
+// ---------- home ----------
+function renderHome(){
+  const d=day(T),st=d.st;
+  $('hdate').textContent=new Date().toLocaleDateString('pt-BR',{weekday:'long',day:'numeric',month:'long'});
+  const s=streak();
+  $('streak').textContent=s;
+  $('streakLbl').textContent=s===1?'dia seguido':'dias seguidos';
+  const nm=MILES.find(m=>m>s);$('nextMile').textContent=nm?`Próxima marca: ${nm} dias`:'Lenda.';
+  const C=2*Math.PI*52,seg=C/4,gap=7;
+  $('ringSvg').innerHTML=BLK.map(([k,,col],i)=>`<circle cx="60" cy="60" r="52" fill="none" stroke="${st[k]?col:'rgba(255,255,255,.14)'}" stroke-width="10" stroke-linecap="round" stroke-dasharray="${seg-gap} ${C-seg+gap}" stroke-dashoffset="${-i*seg-gap/2}"/>`).join('');
+  $('legend').innerHTML=BLK.map(([k,l,col])=>`<span><i style="background:${st[k]?col:'rgba(255,255,255,.2)'}"></i>${l}</span>`).join('');
+  const n=KEYS.filter(k=>st[k]).length;
+  $('todayLbl').textContent=n===4?'Sprint completo. Volta amanhã no seu gatilho.':n?`${n} de 4 blocos feitos. Falta pouco.`:`${due().length} cards para revisar hoje + 3 blocos. Cerca de 5 minutos.`;
+  $('bStart').textContent=n===4?'Revisar mais um card (+5 XP)':n?'Continuar Sprint':'Começar Sprint · 5 min';
+  $('bMin').parentElement.classList.toggle('hide',!!st.out);
+  // repair
+  const rp=repairable()&&!st.repairDone;
+  $('repairCard').classList.toggle('hide',!rp);
+  if(rp)$('repairTxt').textContent='A proteção da semana já foi usada. Faz 60 segundos extras de fala hoje, além do Sprint, e ontem volta a contar.';
+  // week
+  const ws=weekKey(T),nms=['S','T','Q','Q','S','S','D'];
+  $('week').innerHTML=nms.map((x,i)=>{const k=addD(ws,i),dd=S.days[k],full=dd&&KEYS.every(y=>dd.st[y]),ok=isDone(k),fz=S.freezes[ws]===k&&!ok,rpd=dd&&dd.repaired&&!dd.st.out;
+    return `<div>${x}<span class="dot ${rpd?'rp':full?'ok':ok?'half':''} ${fz?'fz':''} ${k===T?'now':''}">${parse(k).getDate()}</span></div>`}).join('');
+  $('freezeLbl').textContent=S.freezes[ws]?'Proteção da semana usada (azul). Ainda dá pra reparar um dia perdido.':'1 proteção disponível esta semana: se faltar um dia, ela entra sozinha.';
+  // intent
+  if(document.activeElement!==$('intent'))$('intent').value=S.intent||'tomar o primeiro café, às 06:00, abro o treino antes do celular.';
+  // level
+  let li=0;LEVELS.forEach((l,i)=>{if(S.xp>=l[0])li=i});
+  const cur=LEVELS[li],nx=LEVELS[li+1];
+  $('lvlName').textContent=cur[1];
+  $('lvlXp').textContent=S.xp.toLocaleString('pt-BR')+' XP';
+  $('lvlBar').style.width=nx?Math.round((S.xp-cur[0])/(nx[0]-cur[0])*100)+'%':'100%';
+  $('lvlNext').textContent=nx?`Faltam ${nx[0]-S.xp} XP para ${nx[1]}.`:'Nível máximo. Agora é manter.';
+  // skills
+  $('skills').innerHTML=SKILLS.map(([l,ps])=>{const it=S.errors.filter(e=>ps.map(String).includes(String(e.p)));
+    const v=it.length?Math.round(it.reduce((a,e)=>a+(e.c==='green'?1:e.c==='yellow'?.5+.5*Math.min(e.clean,3)/3*.5:0.15*Math.min(e.clean,3)),0)/it.length*100):null;
+    return `<div class="skill"><span>${l}</span><div class="bar"><i style="width:${v??0}%"></i></div><span>${v==null?'–':v+'%'}</span></div>`}).join('')+
+    `<div class="skill"><span>Prosódia</span><div class="bar bl"><i style="width:${Math.min(100,Math.round(S.sha/30*100))}%"></i></div><span>${S.sha}/30</span></div>`;
+  // album
+  const own=new Set(S.stickers);
+  $('albumCnt').textContent=`${own.size} de ${STICKERS.length}`;
+  $('albumGrid').innerHTML=STICKERS.map((s,i)=>own.has(s.id)?`<button class="st own ${s.r==='r'?'rara':s.r==='l'?'lend':''}" data-s="${i}"><span class="sm">${s.k}</span><b>${esc(s.t)}</b><span class="sm">${RAR[s.r]}</span></button>`:`<div class="st no">${i+1}</div>`).join('');
+  // boss
+  const b=S.boss[wk];
+  $('bossTxt').innerHTML=`<b>${esc(BOSS.t)}</b><br><span class="mut">${b&&b.done?'Vencido esta semana. +100 XP.':bossOpen()?'Liberado até domingo. Vale 100 XP e uma figurinha lendária.':'Libera na sexta-feira. Vale 100 XP e uma figurinha lendária.'}</span>`;
+  $('bBoss').disabled=!bossOpen();
+  $('bBoss').textContent=b&&b.done?'Jogar de novo':bossOpen()?'Enfrentar o Boss':'Bloqueado até sexta';
+  // errors
+  const cnt={red:0,yellow:0,green:0};S.errors.forEach(e=>cnt[e.c]++);
+  $('dueLbl').textContent=`${due().length} cards vencem hoje.`;
+  $('tlCounts').innerHTML=[['red','Vermelho','r'],['yellow','Amarelo','am'],['green','Verde','go']].map(([c,l,v])=>`<span><b style="color:var(--${v})">${cnt[c]}</b><span class="sm mut">${l}</span></span>`).join('');
+  const row=e=>`<div class="e"><i class="${e.c}"></i><div><div>${esc(e.pt)}</div><div class="sm mut"><span class="tag">#${esc(e.p)} ${esc(PAT[e.p]||'')}</span>${e.due&&e.due>T?'volta '+parse(e.due).toLocaleDateString('pt-BR',{day:'numeric',month:'short'}):'vence hoje'}</div></div></div>`;
+  const list=[...S.errors].sort((a,b)=>rank[a.c]-rank[b.c]);
+  $('errList').innerHTML=list.slice(0,5).map(row).join('')+(list.length>5?`<details><summary>Ver todos (${list.length})</summary>${list.slice(5).map(row).join('')}</details>`:'');
+  $('homeMis').textContent=MIS;
+}
+function showSticker(i){
+  const s=STICKERS[i];
+  $('stDetail').innerHTML=`<div class="fb" style="margin-top:12px"><p class="sm mut" style="margin:0">${s.k} · ${RAR[s.r]}</p><h3 style="margin:6px 0">${esc(s.t)}</h3><p>${esc(s.d)}</p><p class="ans" style="font-size:18px">${esc(s.ex)}</p><p class="sm" style="margin:0"><b>Missão bônus:</b> ${esc(s.task)}</p></div>`;
+}
+
+// ---------- sprint ----------
+let flow=[],si=0,mode='';
+function openSprint(m){
+  mode=m||'';
+  const st=day(T).st;
+  flow=mode==='min'?['out']:mode==='rep'?['rep']:[...(debriefDue()?['deb']:[]),...KEYS];
+  si=flow.findIndex(k=>k==='rep'||!st[k]);
+  if(si<0){flow=['ret'];si=0}
+  $('sheet').classList.add('on');$('sheet').scrollTop=0;
+  renderStep();
+}
+function closeSprint(){stopAll();$('sheet').classList.remove('on');renderHome()}
+function next(){stopAll();si++;if(si>=flow.length){finish();return}renderStep();$('sheet').scrollTop=0}
+function finish(){
+  const d=day(T);
+  const full=KEYS.every(k=>d.st[k]);
+  const s=streak();
+  const mile=MILES.filter(m=>m<=s&&!S.miles.includes(m)).pop();
+  if(mile)S.miles.push(mile);
+  $('steps').innerHTML='';
+  $('sTitle').textContent='Fim do Sprint';
+  if(full&&!d.full){
+    d.full=1;gain(XP.full);
+    $('stage').innerHTML=`<h1>Sprint completo.</h1><p class="mut" style="margin-top:10px">Os 4 blocos fechados. Seu baú chegou: toca para abrir.</p>
+    <div class="chest" id="chest"><svg viewBox="0 0 120 100" aria-hidden="true"><rect x="14" y="44" width="92" height="50" rx="8" fill="#ffd60a"/><rect x="14" y="62" width="92" height="8" fill="#3b63e0"/><rect x="52" y="56" width="16" height="20" rx="3" fill="#fff"/><g class="lid"><path d="M14 46 Q14 20 60 20 Q106 20 106 46 Z" fill="#e8bf00"/><rect x="14" y="40" width="92" height="8" fill="#3b63e0"/></g></svg>
+    <button class="pri" id="bChest">Abrir o baú</button><div id="loot" style="margin-top:12px"></div></div>
+    <button class="wide" style="margin-top:12px" id="bDone">Voltar</button>`;
+    $('bChest').onclick=()=>{openChest();$('bChest').remove()};
+  }else{
+    $('stage').innerHTML=`<h1>${mode==='min'?'Dia salvo.':mode==='rep'?'Sequência reparada.':'Mandou bem.'}</h1><p class="mut" style="margin-top:10px">${mode==='min'?'60 segundos contam. A sequência continua viva. Amanhã, Sprint completo.':mode==='rep'?'Ontem voltou a contar. Volume é o remédio.':'Cada card volta no dia certo pra ele.'}</p>
+    <div class="card"><div class="big" style="font-size:56px">${s}</div><p class="mut" style="margin:0">${s===1?'dia seguido':'dias seguidos'} · ${day(T).xp} XP hoje</p></div>
+    <button class="pri wide" style="margin-top:16px" id="bDone">Voltar</button>`;
+  }
+  if(mile){$('stage').insertAdjacentHTML('afterbegin',`<div class="card" style="background:var(--w);color:#0b2a17;margin:0 0 16px"><h2>${mile} dias seguidos</h2><p style="margin:6px 0 0">Marca nova. ${mile>=30?'Isso já é identidade, não esforço.':'O hábito está pegando.'}</p></div>`);confetti()}
+  else if(full)confetti();
+  $('bDone').onclick=closeSprint;
+}
+function openChest(forceRare){
+  const own=new Set(S.stickers);
+  let pool=STICKERS.filter(s=>!own.has(s.id));
+  const roll=Math.random();
+  const want=forceRare?'l':roll<.1?'l':roll<.35?'r':'c';
+  let cand=pool.filter(s=>s.r===want);if(!cand.length)cand=pool;
+  const bonus=[10,15,20,30,50][Math.floor(Math.random()**2*5)];
+  let html='';
+  if(cand.length){const s=cand[Math.floor(Math.random()*cand.length)];S.stickers.push(s.id);
+    html=`<div class="st own ${s.r==='r'?'rara':s.r==='l'?'lend':''}" style="width:150px;margin:0 auto"><span class="sm">${s.k}</span><b style="font-size:20px">${esc(s.t)}</b><span class="sm">${RAR[s.r]}</span></div><p style="margin-top:10px">${esc(s.d)}</p><p class="ans" style="font-size:18px">${esc(s.ex)}</p><p class="sm"><b>Missão bônus:</b> ${esc(s.task)}</p>`;
+  }else html='<p>Álbum completo.</p>';
+  html+=`<p style="color:var(--y);font:800 22px var(--hd)">+${bonus} XP bônus</p>`;
+  gain(bonus);
+  const c=$('chest');if(c)c.classList.add('open');
+  $('loot').innerHTML=html;confetti();
+}
+function stepsBar(){$('steps').innerHTML=flow.map((k,i)=>`<i class="${day(T).st[k]?'d':i===si?'a':''}"></i>`).join('')}
+function renderStep(){stepsBar();({deb:stepDeb,ret:stepRet,out:stepOut,sha:stepSha,mis:stepMis,rep:stepRep})[flow[si]]()}
+function markStep(k,xp){const d=day(T);if(!d.st[k]){d.st[k]=1;gain(xp)}else save();stepsBar()}
+
+// Debrief
+function stepDeb(){
+  $('sTitle').textContent='Debrief da Missão Lionella';
+  $('stage').innerHTML=`<p class="it">Missão de ${esc(parse(S.mission.date).toLocaleDateString('pt-BR',{weekday:'long'}))}:</p><p class="prompt" style="font-size:19px">${esc(S.mission.text)}</p>
+  <div class="row" id="exe" role="group" aria-label="Executada?"><button data-v="sim">Executada</button><button data-v="parcial">Parcial</button><button data-v="nao">Não rolou</button></div>
+  <div id="debQ" class="hide">
+   <p style="margin-top:16px"><b>1.</b> O que você disse exatamente? Reconstrói em PT.</p><textarea id="dq1"></textarea>
+   <p style="margin-top:12px"><b>2.</b> Ela corrigiu alguma coisa?</p><textarea id="dq2" style="min-height:80px"></textarea>
+   <p style="margin-top:12px"><b>3.</b> Teve alguma palavra ou estrutura que você não sabia?</p><input type="text" id="dq3" placeholder="Entra no painel como vermelho">
+  </div>
+  <button class="pri wide" style="margin-top:16px" id="bNext" disabled>Seguir</button>`;
+  let v='';
+  $('exe').onclick=e=>{const b=e.target.closest('button');if(!b)return;v=b.dataset.v;[...$('exe').children].forEach(x=>x.classList.toggle('pri',x===b));$('debQ').classList.toggle('hide',v==='nao');$('bNext').disabled=false};
+  $('bNext').onclick=()=>{
+    const w=($('dq3').value||'').trim();
+    if(w)S.errors.unshift({id:uid(),it:'',pt:w,p:'O',c:'red',clean:0,last:'',greenSince:'',s:1,due:'',from:'Lionella'});
+    S.mission.status=v;S.mission.q=[$('dq1').value,$('dq2').value,w];
+    markStep('deb',v==='nao'?5:XP.deb);next();
+  };
+}
+
+// Retrieval
+function stepRet(){
+  $('sTitle').textContent='Recuperação a frio';
+  const e=queue()[0]||S.errors[0];
+  if(!e){$('stage').innerHTML='<p>Painel vazio. Ótimo sinal.</p><button class="pri wide" id="bNext">Seguir</button>';$('bNext').onclick=()=>{markStep('ret',XP.ret);next()};return}
+  const already=day(T).st.ret;
+  $('stage').innerHTML=`<p class="it"><span class="tag"><i class="${e.c}" style="display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:4px"></i>#${esc(e.p)} ${esc(PAT[e.p]||'')}</span></p>
+  <p class="it" style="margin-top:12px">${e.it?'Em italiano:':'Cria uma frase sua usando:'}</p>
+  <p class="prompt">${esc(e.it||e.pt)}</p>
+  <label class="sm mut" for="ra">Em português, sem dica. Escrever antes de ver é o que fixa.</label>
+  <input type="text" id="ra" autocomplete="off" autocapitalize="sentences" style="margin-top:6px">
+  <button class="pri wide" style="margin-top:12px" id="bRev">Revelar</button>
+  <div id="rv" class="hide"></div>`;
+  $('ra').focus();
+  $('bRev').onclick=()=>{
+    const a=$('ra').value.trim();let hint='';
+    if(e.it&&a){const A=norm(a),B=norm(e.pt);if(A===B)hint='<p class="ok-t">Idêntico.</p>';else if(strip(A)===strip(B))hint=String(e.p)==='2'&&/à/.test(e.pt)?'<p style="color:var(--am)">Quase: faltou a crase. Padrão #2.</p>':'<p style="color:var(--am)">Quase: só acentos ou til. Padrão #4.</p>'}
+    $('rv').innerHTML=`<div class="fb"><p class="it">Versão natural:</p><p class="ans">${esc(e.pt)}</p>${a?`<p class="it" style="margin:0">Você: ${esc(a)}</p>`:''}${hint}</div>
+    <p class="sm mut" style="margin:12px 0 0">Quão fácil foi lembrar?</p>
+    <div class="grade" id="grade">${G.map((g,i)=>`<button data-g="${i}" class="${i===2?'pri':''}">${g[0]}<small>${i===0?'amanhã':ivl(e,i)+(ivl(e,i)===1?' dia':' dias')}</small></button>`).join('')}</div>`;
+    $('rv').classList.remove('hide');$('bRev').classList.add('hide');
+    $('grade').onclick=ev=>{const b=ev.target.closest('button');if(b)grade(e,+b.dataset.g,already)};
+  };
+  $('ra').onkeydown=ev=>{if(ev.key==='Enter')$('bRev').click()};
+}
+function grade(e,g,already){
+  const ok=g>0;
+  const i=ivl(e,g);
+  e.s=g===0?Math.max(.5,(e.s||1)*.3):i;e.due=addD(T,i);
+  if(e.last!==T){
+    if(ok){e.clean++;if(e.clean>=3){if(e.c==='red'){e.c='yellow';e.clean=0}else if(e.c==='yellow'){e.c='green';e.clean=0;e.greenSince=T}}}
+    else{e.c='red';e.clean=0;e.greenSince=''}
+  }else if(!ok){e.c='red';e.clean=0}
+  e.last=T;
+  S.errors=S.errors.filter(x=>!(x.c==='green'&&x.greenSince&&dayNum(T)-dayNum(x.greenSince)>=14));
+  [...$('grade').children].forEach(b=>b.disabled=true);
+  const more=due().length;
+  if(already)gain(XP.retx);else markStep('ret',XP.ret);
+  $('stage').insertAdjacentHTML('beforeend',`${more?`<button class="wide" style="margin-top:12px" id="bMore">Mais um card (+5 XP) · ${more} vencendo</button>`:''}<button class="pri wide" style="margin-top:10px" id="bNext">${already?'Seguir':'Próximo bloco'}</button>`);
+  if($('bMore'))$('bMore').onclick=()=>{flow.splice(si+1,0,'ret');next()};
+  $('bNext').onclick=next;
+}
+
+// Output
+let tick=0,secs=0,dict=null,listening=false,sample=null,tts=null;
+function stepOut(){
+  $('sTitle').textContent='Fala 60 segundos';
+  if(day(T).outPick==null&&mode!=='min'){
+    $('stage').innerHTML=`<p class="prompt" style="font-size:20px">Escolhe o seu tema de hoje</p><div class="choice" id="ch">${[PROMPT,PROMPT2].map((p,i)=>`<button data-i="${i}"><span class="tag">${esc(p.ctx)}</span><span class="tag">[${esc(p.reg)}]</span><br>${esc(p.t)}</button>`).join('')}</div>`;
+    $('ch').onclick=e=>{const b=e.target.closest('button');if(!b)return;day(T).outPick=+b.dataset.i;save();stepOut()};
+    return;
+  }
+  const P=day(T).outPick===1?PROMPT2:PROMPT;
+  outScreen({title:'Fala 60 segundos',ctx:P.ctx,reg:P.reg,text:P.t,goal:60,key:'out'});
+}
+function stepRep(){outScreen({title:'Reparar sequência',ctx:'Extra',reg:'Livre',text:pick(PROMPTS,N+9).t,goal:60,key:'rep'})}
+function outScreen(o){
+  $('sTitle').textContent=o.title;
+  secs=0;
+  $('stage').innerHTML=`<p class="it"><span class="tag">${esc(o.ctx)}</span><span class="tag">[${esc(o.reg)}]</span></p>
+  <p class="prompt">${esc(o.text)}</p>
+  <div class="timer"><svg width="64" height="64" viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="28" fill="none" stroke="rgba(255,255,255,.14)" stroke-width="7"/><circle id="tc" cx="32" cy="32" r="28" fill="none" stroke="var(--y)" stroke-width="7" stroke-linecap="round" stroke-dasharray="176" stroke-dashoffset="176" transform="rotate(-90 32 32)"/></svg><div><b id="tt">0</b><span class="mut"> / ${o.goal}s</span><div class="sm mut" id="tHint">Fala em voz alta e escreve (ou dita) o que disse. Sem parar, sem corrigir.</div></div></div>
+  <div class="row"><button class="pri" id="bGo">Começar</button><button id="bMic" class="hide">Ditar</button></div>
+  <div class="chips" aria-label="Pontes">${BRIDGES.map(b=>`<button data-b="${esc(b)}">${esc(b)}</button>`).join('')}</div>
+  <textarea id="otx" placeholder="Imperfeito e completo vale mais que correto e parcial."></textarea>
+  <button class="wide" style="margin-top:12px" id="bEnd" disabled>Terminei</button>
+  <div id="ofb"></div>`;
+  if(o.key==='out'&&S.draft)$('otx').value=S.draft;
+  $('otx').oninput=()=>{if(o.key==='out'){S.draft=$('otx').value;try{localStorage.setItem(LS,JSON.stringify(S))}catch(e){}}if(!tick)startT(o)};
+  $('bGo').onclick=()=>{startT(o);$('otx').focus()};
+  document.querySelector('.chips').onclick=e=>{const b=e.target.closest('button');if(!b)return;const t=$('otx');t.value=(t.value&&!/\s$/.test(t.value)?t.value+' ':t.value)+b.dataset.b+' ';t.focus();t.dispatchEvent(new Event('input'))};
+  $('bEnd').onclick=()=>endOut(o);
+  if(dict){$('bMic').classList.remove('hide');$('bMic').onclick=()=>toggleMic(o)}
+}
+function startT(o){
+  if(tick)return;$('bGo').classList.add('hide');$('bEnd').disabled=false;
+  const t0=Date.now()-secs*1000;
+  tick=setInterval(()=>{secs=Math.floor((Date.now()-t0)/1000);$('tt').textContent=secs;$('tc').setAttribute('stroke-dashoffset',String(176-176*Math.min(1,secs/o.goal)));if(secs===o.goal){$('tHint').textContent='Meta batida. Continua se tiver embalado.';$('tc').setAttribute('stroke','var(--go)')}},250);
+}
+function toggleMic(o){
+  if(listening){dict.stop().catch(()=>{});return}
+  try{dict.start().catch(err=>{if(err&&err.code==='not_granted'){dict=null;$('bMic').classList.add('hide')}})}catch(e){}
+  startT(o);
+}
+function stopAll(){clearInterval(tick);tick=0;if(listening&&dict)dict.stop().catch(()=>{});if(tts)try{tts.stop()}catch(e){}}
+function endOut(o){
+  clearInterval(tick);tick=0;if(listening&&dict)dict.stop().catch(()=>{});
+  const txt=$('otx').value.trim();
+  $('bEnd').disabled=true;$('otx').readOnly=true;
+  if(o.key==='out'){
+    S.outputs.unshift({date:T,prompt:o.text,text:txt,secs});S.outputs=S.outputs.slice(0,30);S.draft='';
+    markStep('out',XP.out+(secs>=60?XP.out60:0));
+  }
+  if(o.key==='rep'){const y=addD(T,-1);S.days[y]={...(S.days[y]||{st:{},xp:0}),repaired:1};day(T).st.repairDone=1;gain(XP.rep)}
+  $('ofb').innerHTML=`<div class="fb"><p class="sm" style="margin:0 0 8px">${secs>=o.goal?'<span class="ok-t">'+secs+' segundos.</span> Volume é o remédio.':secs+' segundos. Na próxima empurra até '+o.goal+'.'}</p>
+  ${sample&&txt?'<button class="wide" id="bFix">Correção do coach (3 erros no máximo)</button>':''}
+  ${txt?'<button class="ghost wide" style="margin-top:8px" id="bCopy">Copiar texto pra mostrar pra Lionella</button>':''}
+  <div id="fixOut"></div></div>
+  <button class="pri wide" style="margin-top:12px" id="bNext">${o.key==='boss'?'Ver resultado':o.key==='rep'?'Concluir':'Próximo bloco'}</button>`;
+  if($('bCopy'))$('bCopy').onclick=()=>{navigator.clipboard.writeText(txt).then(()=>{$('bCopy').textContent='Copiado'}).catch(()=>{$('bCopy').textContent='Não deu pra copiar'})};
+  if($('bFix'))$('bFix').onclick=()=>coach(txt,o);
+  $('bNext').onclick=o.key==='boss'?()=>bossResult(txt):next;
+  if(o.key==='boss'&&sample&&txt)coach(txt,o);
+}
+// Offline fallback: deliberately limited to verifiable, high-frequency patterns.
+const LOCAL_RULES=[
+ {re:/\bnao\b/gi,to:'não',p:'4',cor:'yellow',it:'Non vengo domani.',pt:'Não venho amanhã.'},
+ {re:/\bentao\b/gi,to:'então',p:'4',cor:'yellow',it:'Allora, andiamo?',pt:'Então, vamos?'},
+ {re:/\bamanha\b/gi,to:'amanhã',p:'4',cor:'yellow',it:'Domani ho una riunione.',pt:'Amanhã tenho uma reunião.'},
+ {re:/\birmao\b/gi,to:'irmão',p:'4',cor:'yellow',it:'Mio fratello arriva tardi.',pt:'Meu irmão chega tarde.'},
+ {re:/\breuniao\b/gi,to:'reunião',p:'4',cor:'yellow',it:'Ho una riunione alle dieci.',pt:'Tenho uma reunião às dez.'},
+ {re:/\bposicao\b/gi,to:'posição',p:'4',cor:'yellow',it:'Cerco un’altra posizione.',pt:'Procuro outra posição.'},
+ {re:/\b(posición|reunión|ubicación)\b/gi,to:m=>({'posición':'posição','reunión':'reunião','ubicación':'localização'}[m.toLowerCase()]),p:'8',it:'Mandami la posizione.',pt:'Me manda a localização.'},
+ {re:/\b(mañana|muy|pero|trabajar)\b/gi,to:m=>({'mañana':'amanhã','muy':'muito','pero':'mas','trabajar':'trabalhar'}[m.toLowerCase()]),p:'8',it:'Domani lavoro molto.',pt:'Amanhã trabalho muito.'},
+ {re:/\bpor o\b/gi,to:'pelo',p:'9',it:'Passiamo per il parco.',pt:'A gente passa pelo parque.'},
+ {re:/\bpor a\b/gi,to:'pela',p:'9',it:'Passo per la strada principale.',pt:'Passo pela rua principal.'},
+ {re:/\b(ajudar-me|manda-me|diz-me|chama-me|ligar-me)\b/gi,to:m=>({'ajudar-me':'me ajudar','manda-me':'me manda','diz-me':'me diz','chama-me':'me chama','ligar-me':'me ligar'}[m.toLowerCase()]),p:'7',it:'Puoi aiutarmi con questo?',pt:'Você pode me ajudar com isso?'},
+ {re:/\bvou a (academia|padaria|praia|reunião|reuniao|feira|escola|farmácia|farmacia)\b/gi,to:'vou à $1',p:'2',it:'Vado in palestra alle sei.',pt:'Vou à academia às seis.'},
+ {re:/\bvou ao (academia|padaria|praia|reunião|reuniao|feira|escola|farmácia|farmacia)\b/gi,to:'vou à $1',p:'2',it:'Vado al mercato.',pt:'Vou ao mercado.'},
+ {re:/\ba gente vamos\b/gi,to:'a gente vai',p:'3',it:'Noi andiamo al parco.',pt:'A gente vai ao parque.'},
+ {re:/\ba gente temos\b/gi,to:'a gente tem',p:'3',it:'Noi abbiamo tempo.',pt:'A gente tem tempo.'},
+ {re:/\bantes que você sai\b/gi,to:'antes que você saia',p:'6',it:'Prima che tu esca, chiamami.',pt:'Antes que você saia, me liga.'},
+ {re:/\bantes que você vai\b/gi,to:'antes que você vá',p:'6',it:'Prima che tu vada, chiamami.',pt:'Antes que você vá, me liga.'},
+ {re:/\btenho medo que\b/gi,to:'tenho medo de que',p:'2',it:'Ho paura che non venga.',pt:'Tenho medo de que ele não venha.'},
+ {re:/\bmais melhor\b/gi,to:'melhor',p:'O',it:'La situazione è migliorata molto.',pt:'A situação melhorou muito.'}
+];
+function offlineCoach(txt){
+ const erros=[],seen=new Set();
+ for(const rule of LOCAL_RULES){
+  for(const m of txt.matchAll(rule.re)){
+   const key=m.index+':'+m[0].toLowerCase();if(seen.has(key))continue;seen.add(key);
+   erros.push({original:m[0],correto:m[0].replace(rule.re,rule.to),padrao:rule.p,cor:rule.cor||'red',it:rule.it,pt:rule.pt});
+   if(erros.length===3)break;
+  }
+  if(erros.length===3)break;
+ }
+ let versao=txt;for(const rule of LOCAL_RULES)versao=versao.replace(rule.re,rule.to);
+ return {local:true,resumo:erros.length?'O ajuste mais útil agora é “'+erros[0].correto+'”. Refaça os trechos abaixo para fixar.':'Texto registrado. O coach local não encontrou os padrões específicos que consegue verificar.',erros,versao_natural:erros.length?versao:'',positivo:'Você sustentou a produção em português e gerou material concreto para a próxima revisão.'};
+}
+const COACH=`Você é o coach de português brasileiro do Mario: italiano nativo, fala espanhol fluente, nível C1 emergente, mora em Dubai, a parceira é paulistana. Ele escreveu (ou ditou) o texto abaixo em fala espontânea. Corrija como um amigo paulistano direto.
+Regras: escolha no máximo 3 erros, os mais importantes, priorizando estes padrões de interferência: 1 artigo definido ausente; 2 preposição/crase; 3 conjugação espanhola; 4 til e vogais nasais; 5 gênero; 6 subjuntivo; 7 pronome clítico europeu (use próclise brasileira: "me manda", "pode me ajudar"); 8 vocabulário espanhol disfarçado; 9 contração (pelo/pela); O naturalidade/registro. Nunca use português europeu. Para cada erro dê uma frase-fonte em ITALIANO (nunca espanhol) que force o mesmo padrão, para virar card de revisão. Aponte 1 transfer positivo do italiano que ele usou bem, se houver. Elogie algo específico que ele fez bem (não genérico).
+Responda só com JSON: {"resumo":"1 frase em PT, específica","erros":[{"original":"trecho dele","correto":"versão correta","padrao":"2","cor":"red|yellow","it":"frase em italiano","pt":"tradução natural em PT-BR"}],"versao_natural":"o texto inteiro reescrito como um paulistano diria","positivo":"1 frase"}`;
+async function coach(txt,o){
+  const box=$('fixOut');if($('bFix'))$('bFix').disabled=true;
+  box.innerHTML='<p class="sm mut" style="margin-top:10px">Lendo o seu texto...</p>';
+  try{
+    const extra=o.key==='boss'?'\nÉ um Boss Battle ('+o.ctx+'). Acrescente "notas":{"fluencia":1-5,"registro":1-5,"naturalidade":1-5,"recuperacao":1-5} ao JSON.':'';
+    const prompt=COACH+extra+'\n\nTarefa: '+o.text+'\n\nTexto do Mario:\n"""'+txt.slice(0,3000)+'"""';
+    let r;
+    if(sample.json)r=await sample.json(prompt);
+    else{const a=await sample(prompt);r=JSON.parse(a.text.replace(/^[^{]*/,'').replace(/[^}]*$/,''))}
+    const errs=(Array.isArray(r.erros)?r.erros:[]).slice(0,3).filter(x=>x&&x.correto);
+    errs.forEach(x=>{if(x.pt)S.errors.unshift({id:uid(),it:String(x.it||''),pt:String(x.pt),p:String(x.padrao||'O').replace(/[^0-9OP]/g,'')||'O',c:x.cor==='yellow'?'yellow':'red',clean:0,last:T,greenSince:'',s:1,due:addD(T,1)})});
+    S.errors=S.errors.slice(0,150);
+    if(o.key==='boss')S.boss[wk]={...(S.boss[wk]||{}),notas:r.notas||null};
+    save();
+    box.innerHTML=`${r.local?'<p class="sm mut" style="margin-top:12px">Revisão local: verifica apenas padrões frequentes; não substitui uma correção completa.</p>':'<p class="sm mut" style="margin-top:12px">Correção completa do coach IA.</p>'}<p style="margin-top:8px">${esc(r.resumo||'')}</p>
+    ${errs.map(x=>`<div class="e"><i class="${x.cor==='yellow'?'yellow':'red'}"></i><div><div class="sm mut"><s>${esc(x.original)}</s></div><div><b>${esc(x.correto)}</b></div><div class="sm mut"><span class="tag">#${esc(x.padrao)} ${esc(PAT[String(x.padrao)]||'')}</span>Virou card, volta amanhã</div></div></div>`).join('')}
+    ${r.positivo?`<p class="sm" style="margin-top:8px"><span class="ok-t">Transfer positivo do italiano:</span> ${esc(r.positivo)}</p>`:''}
+    ${r.versao_natural?`<details><summary>Como um paulistano diria</summary><p>${esc(r.versao_natural)}</p></details>`:''}
+    ${o.key==='boss'&&r.notas?`<p class="sm mut">Notas: fluência ${esc(r.notas.fluencia)}/5 · registro ${esc(r.notas.registro)}/5 · naturalidade ${esc(r.notas.naturalidade)}/5 · recuperação ${esc(r.notas.recuperacao)}/5. Prosódia: pede a nota pra Lionella ouvindo você.</p>`:''}
+    ${errs.length?`<div id="redo" style="margin-top:12px"><h3>Refaz agora</h3><p class="sm mut" style="margin:4px 0 8px">Sem olhar: reescreve a forma certa de cada trecho. Fecha o ciclo do erro.</p>${errs.map((x,i)=>`<label class="sm mut" for="rd${i}">${esc(x.original)}</label><input type="text" id="rd${i}" autocomplete="off" style="margin:4px 0 10px">`).join('')}<button class="wide" id="bRedo">Conferir (+5 XP por acerto)</button><div id="redoOut"></div></div>`:''}`;
+    if(errs.length){
+      const hideAns=()=>box.querySelectorAll('.e b').forEach(b=>b.style.filter='blur(6px)');
+      box.querySelectorAll('#redo input').forEach(inp=>inp.addEventListener('focus',hideAns,{once:true}));
+      $('bRedo').onclick=()=>{
+        let hit=0;const lines=errs.map((x,i)=>{const ok=strip(norm($('rd'+i).value))===strip(norm(x.correto));if(ok)hit++;return `<p class="sm" style="margin:4px 0">${ok?'<span class="ok-t">Certo</span>':'<span style="color:var(--am)">Quase</span>'}: ${esc(x.correto)}</p>`});
+        box.querySelectorAll('.e b').forEach(b=>b.style.filter='');
+        $('redoOut').innerHTML=lines.join('');$('bRedo').disabled=true;if(hit)gain(hit*XP.redo);
+      };
+    }
+  }catch(err){
+    box.innerHTML='<p class="sm mut" style="margin-top:10px">'+(err&&err.code==='rate_limited'?'Muitas correções seguidas. Tenta de novo daqui a pouco.':err&&err.code==='spending'?'O coach IA atingiu o limite de uso. Tenta novamente quando ele for liberado.':'A correção não veio agora. Mostra o texto pra Lionella.')+'</p>';
+    if($('bFix'))$('bFix').disabled=false;
+  }
+}
+
+// Shadowing
+function stepSha(){
+  $('sTitle').textContent='Shadowing · prosódia';
+  const rungs=[['90%','Precisão de som',.9],['100%','Ritmo natural',1],['105%','Empurrão de fluência',1.05],['Olhos','Sem ver o texto',1]];
+  const done=new Set();
+  $('stage').innerHTML=`<p class="it"><span class="tag">${esc(SH.f)}</span></p>
+  <p class="prompt" id="shTxt">${esc(SH.pt)}</p>
+  <p class="rhythm" id="shR">${esc(SH.r)}</p>
+  <div class="fb"><p class="sm" style="margin:0"><b>Dica física:</b> ${esc(SH.cue)}</p></div>
+  <p class="sm mut" style="margin-top:12px">${tts?'Toca para ouvir, repete junto em voz alta, marca o degrau.':'Lê em voz alta em cada velocidade e marca o degrau. Sílaba maiúscula pesa, o resto é rápido.'} Ritmo italiano, com todas as sílabas iguais, conta como vermelho.</p>
+  <div id="rungs">${rungs.map((r,i)=>`<div class="rung"><b>${r[0]}</b><span class="sm">${r[1]}</span><span class="row" style="flex-wrap:nowrap">${tts?`<button data-p="${i}" aria-label="Ouvir ${r[0]}">Ouvir</button>`:''}<button data-d="${i}">Feito</button></span></div>`).join('')}</div>
+  <button class="pri wide" style="margin-top:14px" id="bNext" disabled>Próximo bloco</button>`;
+  $('rungs').onclick=e=>{
+    const b=e.target.closest('button');if(!b)return;
+    if(b.dataset.p!=null){const r=rungs[+b.dataset.p];if(+b.dataset.p===3){$('shTxt').classList.add('hide');$('shR').classList.add('hide')}tts.speak(SH.pt,{rate:r[2],language:'pt-BR'}).catch(()=>{});return}
+    const i=+b.dataset.d;done.add(i);b.textContent='Feito ✓';b.classList.add('pri');
+    if(i===2){$('shTxt').classList.add('hide');$('shR').classList.add('hide')}
+    if(done.size===4){$('shTxt').classList.remove('hide');$('shR').classList.remove('hide');$('bNext').disabled=false;if(!day(T).st.sha)S.sha++;markStep('sha',XP.sha)}
+  };
+  $('bNext').onclick=next;
+}
+
+// Mission
+function stepMis(){
+  $('sTitle').textContent='Missão Lionella';
+  $('stage').innerHTML=`<p class="it">Antes da próxima sessão:</p><p class="prompt">${esc(MIS)}</p>
+  <p class="sm mut">Amanhã o app abre com o debrief de 3 perguntas: o que você disse, o que ela corrigiu, o que você não sabia.</p>
+  <button class="pri wide" style="margin-top:14px" id="bOk">Combinado, faço hoje</button>`;
+  $('bOk').onclick=()=>{S.mission={date:T,text:MIS,status:'set'};markStep('mis',XP.mis);next()};
+}
+
+// Boss
+function openBoss(){
+  flow=['boss'];si=0;mode='boss';
+  $('sheet').classList.add('on');$('steps').innerHTML='';
+  outScreen({title:'Boss Battle',ctx:BOSS.t,reg:'Sem rede',text:BOSS.d,goal:180,key:'boss'});
+}
+function bossResult(txt){
+  stopAll();
+  const was=S.boss[wk]&&S.boss[wk].done;
+  S.boss[wk]={...(S.boss[wk]||{}),done:1,date:T,len:txt.length};
+  if(!was)gain(XP.boss);else save();
+  $('sTitle').textContent='Boss Battle';
+  $('stage').innerHTML=`<h1>Boss derrotado.</h1><p class="mut" style="margin-top:10px">Critérios: fluência, prosódia, registro, naturalidade e recuperação depois do erro. A prosódia é com a Lionella: lê o seu texto pra ela e pede uma nota de 1 a 5.</p>
+  ${was?'':'<div class="chest" id="chest"><button class="pri" id="bChest">Abrir figurinha lendária</button><div id="loot" style="margin-top:12px"></div></div>'}
+  <button class="wide" style="margin-top:16px" id="bDone">Voltar</button>`;
+  if($('bChest'))$('bChest').onclick=()=>{openChest(true);$('bChest').remove()};
+  $('bDone').onclick=closeSprint;
+  confetti();
+}
+
+// ---------- wiring ----------
+$('bStart').onclick=()=>openSprint('');
+$('bMin').onclick=()=>openSprint('min');
+$('bRepair').onclick=()=>openSprint('rep');
+$('bClose').onclick=closeSprint;
+$('bBoss').onclick=openBoss;
+$('bSettings').onclick=()=>{$('intentCard').scrollIntoView({behavior:reduce?'auto':'smooth'});$('intent').focus()};
+$('intent').oninput=()=>{S.intent=$('intent').value;save()};
+$('albumGrid').onclick=e=>{const b=e.target.closest('[data-s]');if(b)showSticker(+b.dataset.s)};
+addEventListener('keydown',e=>{if(e.key==='Escape'&&$('sheet').classList.contains('on'))closeSprint()});
+// ---------- private backup ----------
+$('bExport').onclick=()=>{
+  const blob=new Blob([JSON.stringify(S,null,2)],{type:'application/json'});
+  const url=URL.createObjectURL(blob),a=document.createElement('a');
+  a.href=url;a.download='treino-ptbr-backup-'+T+'.json';document.body.appendChild(a);a.click();a.remove();
+  setTimeout(()=>URL.revokeObjectURL(url),1000);
+  $('backupMsg').textContent='Backup baixado. Guarde o arquivo em um lugar privado.';
+};
+$('bImport').onclick=()=>$('importFile').click();
+$('importFile').onchange=async ev=>{
+  const file=ev.target.files&&ev.target.files[0];if(!file)return;
+  try{
+    if(file.size>5e6)throw new Error('too_large');
+    const imported=migrate(JSON.parse(await file.text()));
+    if(!imported||!Array.isArray(imported.errors)||!imported.days||typeof imported.xp!=='number')throw new Error('invalid');
+    if(!confirm('Restaurar este backup substitui o progresso atual deste aparelho. Continuar?'))return;
+    S=imported;save();if(document.activeElement)document.activeElement.blur();renderHome();$('backupMsg').textContent='Backup restaurado neste aparelho.';
+  }catch(e){$('backupMsg').textContent='Não consegui ler este backup. Escolha um arquivo JSON exportado pelo app.'}
+  finally{ev.target.value=''}
+};
+renderHome();
+
+// ---------- browser capabilities ----------
+if('speechSynthesis' in window&&'SpeechSynthesisUtterance' in window){
+  tts={
+   speak:(text,opt={})=>new Promise((resolve,reject)=>{
+    speechSynthesis.cancel();
+    const u=new SpeechSynthesisUtterance(text);u.lang=opt.language||'pt-BR';u.rate=Math.max(.5,Math.min(2,opt.rate||1));
+    const voices=speechSynthesis.getVoices();const v=voices.find(x=>/^pt-BR$/i.test(x.lang))||voices.find(x=>/^pt/i.test(x.lang));if(v)u.voice=v;
+    u.onend=resolve;u.onerror=reject;speechSynthesis.speak(u);
+   }),
+   stop:()=>speechSynthesis.cancel()
+  };
+}
+const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+if(SR){
+ let rec=null,want=false,finalHandler=()=>{},stateHandler=()=>{};
+ const makeRec=()=>{
+  const r=new SR();r.lang='pt-BR';r.continuous=true;r.interimResults=false;
+  r.onresult=e=>{let text='';for(let i=e.resultIndex;i<e.results.length;i++)if(e.results[i].isFinal)text+=(text?' ':'')+e.results[i][0].transcript;if(text)finalHandler({text})};
+  r.onstart=()=>stateHandler({state:'listening'});
+  r.onend=()=>{stateHandler({state:'idle'});if(want)setTimeout(()=>{if(want)try{r.start()}catch(e){want=false}},200)};
+  r.onerror=e=>{if(e.error==='not-allowed'||e.error==='service-not-allowed')want=false;stateHandler({state:'idle'})};
+  return r;
+ };
+ dict={
+  onFinal:cb=>{finalHandler=cb},onState:cb=>{stateHandler=cb},
+  start:async()=>{want=true;if(!rec)rec=makeRec();rec.start()},
+  stop:async()=>{want=false;if(rec){const r=rec;rec=null;r.stop()}stateHandler({state:'idle'})}
+ };
+ dict.onFinal(({text})=>{const t=$('otx');if(!t||t.readOnly)return;t.value=(t.value&&!/\s$/.test(t.value)?t.value+' ':t.value)+text;t.dispatchEvent(new Event('input'))});
+ dict.onState(({state})=>{listening=state==='listening';const b=$('bMic');if(b){b.textContent=listening?'Parar ditado':'Ditar';b.classList.toggle('pri',listening)}});
+}
+async function requestCoach(prompt){
+ const match=prompt.match(/Texto do Mario:\n"""([\s\S]*)"""\s*$/);const txt=match?match[1]:'';
+ if(location.protocol!=='file:'){
+  const ctrl=new AbortController(),timer=setTimeout(()=>ctrl.abort(),30000);
+  try{
+   const res=await fetch('/api/coach',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({prompt}),signal:ctrl.signal});
+   if(res.status===429){const err=new Error('rate_limited');err.code='rate_limited';throw err}
+   if(res.status===402){const err=new Error('spending');err.code='spending';throw err}
+   if(res.ok){const data=await res.json();if(data&&Array.isArray(data.erros))return data}
+  }catch(e){if(e&&(e.code==='rate_limited'||e.code==='spending'))throw e}finally{clearTimeout(timer)}
+ }
+ return offlineCoach(txt);
+}
+sample={json:requestCoach};
+}
+</script>
+</body>
+</html>
